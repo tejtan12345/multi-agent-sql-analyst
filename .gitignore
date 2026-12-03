@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+*.gguf
+*.exe
+*.dll
+.env

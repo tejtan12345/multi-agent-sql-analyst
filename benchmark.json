@@ -1,0 +1,50 @@
+[
+  [
+    "How many customers are there?",
+    "SELECT count(*) FROM customers"
+  ],
+  [
+    "How many orders are there?",
+    "SELECT count(*) FROM orders"
+  ],
+  [
+    "Total number of units ordered?",
+    "SELECT sum(quantity) FROM items"
+  ],
+  [
+    "How many orders are in February 2024?",
+    "SELECT count(*) FROM orders WHERE day LIKE '2024-02-%'"
+  ],
+  [
+    "Show order count by customer region, with region first.",
+    "SELECT c.region,count(*) FROM customers c JOIN orders o ON c.id=o.customer_id GROUP BY c.region"
+  ],
+  [
+    "Show product category and total units ordered for that category.",
+    "SELECT p.category,sum(i.quantity) FROM products p JOIN items i ON p.id=i.product_id GROUP BY p.category"
+  ],
+  [
+    "What is total revenue across all order items?",
+    "SELECT sum(i.quantity*p.price) FROM items i JOIN products p ON p.id=i.product_id"
+  ],
+  [
+    "Show category and total revenue by category.",
+    "SELECT p.category,sum(i.quantity*p.price) FROM items i JOIN products p ON p.id=i.product_id GROUP BY p.category"
+  ],
+  [
+    "How many different customers placed orders in March 2024?",
+    "SELECT count(DISTINCT customer_id) FROM orders WHERE day LIKE '2024-03-%'"
+  ],
+  [
+    "What is total revenue for the North region?",
+    "SELECT sum(i.quantity*p.price) FROM customers c JOIN orders o ON c.id=o.customer_id JOIN items i ON i.order_id=o.id JOIN products p ON p.id=i.product_id WHERE c.region='North'"
+  ],
+  [
+    "How many product types have a price above 20?",
+    "SELECT count(*) FROM products WHERE price>20"
+  ],
+  [
+    "Show region and total revenue for orders placed in January 2024.",
+    "SELECT c.region,sum(i.quantity*p.price) FROM customers c JOIN orders o ON c.id=o.customer_id JOIN items i ON i.order_id=o.id JOIN products p ON p.id=i.product_id WHERE o.day LIKE '2024-01-%' GROUP BY c.region"
+  ]
+]

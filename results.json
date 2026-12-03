@@ -1,0 +1,2981 @@
+{
+  "single": {
+    "cases": 12,
+    "correct": 11,
+    "abstentions": 0,
+    "median_seconds": 3.0495,
+    "model_calls": 12,
+    "runs": [
+      {
+        "question": "How many customers are there?",
+        "correct": true,
+        "abstained": false,
+        "seconds": 2.901,
+        "calls": 1,
+        "expected": {
+          "columns": [
+            "count(*)"
+          ],
+          "rows": [
+            [
+              30
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "count(*)"
+            ],
+            "rows": [
+              [
+                30
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "count(*)"
+            ],
+            "rows": [
+              [
+                30
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "count(*)"
+              ],
+              "rows": [
+                [
+                  30
+                ]
+              ]
+            }
+          },
+          "verified": false,
+          "trace": [
+            {
+              "role": "analyst",
+              "response": "SELECT count(*) FROM customers",
+              "sql": "SELECT count(*) FROM customers",
+              "rows": 1,
+              "preview": [
+                [
+                  30
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "How many orders are there?",
+        "correct": true,
+        "abstained": false,
+        "seconds": 2.44,
+        "calls": 1,
+        "expected": {
+          "columns": [
+            "count(*)"
+          ],
+          "rows": [
+            [
+              180
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "count(*)"
+            ],
+            "rows": [
+              [
+                180
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "count(*)"
+            ],
+            "rows": [
+              [
+                180
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "count(*)"
+              ],
+              "rows": [
+                [
+                  180
+                ]
+              ]
+            }
+          },
+          "verified": false,
+          "trace": [
+            {
+              "role": "analyst",
+              "response": "SELECT count(*) FROM orders",
+              "sql": "SELECT count(*) FROM orders",
+              "rows": 1,
+              "preview": [
+                [
+                  180
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "Total number of units ordered?",
+        "correct": true,
+        "abstained": false,
+        "seconds": 2.517,
+        "calls": 1,
+        "expected": {
+          "columns": [
+            "sum(quantity)"
+          ],
+          "rows": [
+            [
+              1301
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "sum(quantity)"
+            ],
+            "rows": [
+              [
+                1269
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "SUM(quantity)"
+            ],
+            "rows": [
+              [
+                1301
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "SUM(quantity)"
+              ],
+              "rows": [
+                [
+                  1269
+                ]
+              ]
+            }
+          },
+          "verified": false,
+          "trace": [
+            {
+              "role": "analyst",
+              "response": "SELECT SUM(quantity) FROM items",
+              "sql": "SELECT SUM(quantity) FROM items",
+              "rows": 1,
+              "preview": [
+                [
+                  1301
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "How many orders are in February 2024?",
+        "correct": true,
+        "abstained": false,
+        "seconds": 3.141,
+        "calls": 1,
+        "expected": {
+          "columns": [
+            "count(*)"
+          ],
+          "rows": [
+            [
+              69
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "count(*)"
+            ],
+            "rows": [
+              [
+                59
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "COUNT(*)"
+            ],
+            "rows": [
+              [
+                69
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "COUNT(*)"
+              ],
+              "rows": [
+                [
+                  59
+                ]
+              ]
+            }
+          },
+          "verified": false,
+          "trace": [
+            {
+              "role": "analyst",
+              "response": "SELECT COUNT(*) FROM orders WHERE strftime('%Y-%m', day) = '2024-02'",
+              "sql": "SELECT COUNT(*) FROM orders WHERE strftime('%Y-%m', day) = '2024-02'",
+              "rows": 1,
+              "preview": [
+                [
+                  69
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "Show order count by customer region, with region first.",
+        "correct": true,
+        "abstained": false,
+        "seconds": 3.227,
+        "calls": 1,
+        "expected": {
+          "columns": [
+            "region",
+            "count(*)"
+          ],
+          "rows": [
+            [
+              "North",
+              67
+            ],
+            [
+              "South",
+              69
+            ],
+            [
+              "West",
+              44
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "region",
+              "count(*)"
+            ],
+            "rows": [
+              [
+                "North",
+                81
+              ],
+              [
+                "South",
+                41
+              ],
+              [
+                "West",
+                58
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "region",
+              "COUNT(*)"
+            ],
+            "rows": [
+              [
+                "North",
+                67
+              ],
+              [
+                "South",
+                69
+              ],
+              [
+                "West",
+                44
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "region",
+                "COUNT(*)"
+              ],
+              "rows": [
+                [
+                  "North",
+                  81
+                ],
+                [
+                  "South",
+                  41
+                ],
+                [
+                  "West",
+                  58
+                ]
+              ]
+            }
+          },
+          "verified": false,
+          "trace": [
+            {
+              "role": "analyst",
+              "response": "SELECT customers.region, COUNT(*) FROM customers JOIN orders ON customers.id = orders.customer_id GROUP BY customers.region ORDER BY customers.region ASC",
+              "sql": "SELECT customers.region, COUNT(*) FROM customers JOIN orders ON customers.id = orders.customer_id GROUP BY customers.region ORDER BY customers.region ASC",
+              "rows": 3,
+              "preview": [
+                [
+                  "North",
+                  67
+                ],
+                [
+                  "South",
+                  69
+                ],
+                [
+                  "West",
+                  44
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "Show product category and total units ordered for that category.",
+        "correct": true,
+        "abstained": false,
+        "seconds": 2.925,
+        "calls": 1,
+        "expected": {
+          "columns": [
+            "category",
+            "sum(i.quantity)"
+          ],
+          "rows": [
+            [
+              "Books",
+              477
+            ],
+            [
+              "Electronics",
+              399
+            ],
+            [
+              "Office",
+              425
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "category",
+              "sum(i.quantity)"
+            ],
+            "rows": [
+              [
+                "Books",
+                477
+              ],
+              [
+                "Electronics",
+                434
+              ],
+              [
+                "Office",
+                358
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "category",
+              "SUM(items.quantity)"
+            ],
+            "rows": [
+              [
+                "Books",
+                477
+              ],
+              [
+                "Electronics",
+                399
+              ],
+              [
+                "Office",
+                425
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "category",
+                "SUM(items.quantity)"
+              ],
+              "rows": [
+                [
+                  "Books",
+                  477
+                ],
+                [
+                  "Electronics",
+                  434
+                ],
+                [
+                  "Office",
+                  358
+                ]
+              ]
+            }
+          },
+          "verified": false,
+          "trace": [
+            {
+              "role": "analyst",
+              "response": "SELECT products.category, SUM(items.quantity) FROM products JOIN items ON products.id = items.product_id GROUP BY products.category",
+              "sql": "SELECT products.category, SUM(items.quantity) FROM products JOIN items ON products.id = items.product_id GROUP BY products.category",
+              "rows": 3,
+              "preview": [
+                [
+                  "Books",
+                  477
+                ],
+                [
+                  "Electronics",
+                  399
+                ],
+                [
+                  "Office",
+                  425
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "What is total revenue across all order items?",
+        "correct": true,
+        "abstained": false,
+        "seconds": 2.958,
+        "calls": 1,
+        "expected": {
+          "columns": [
+            "sum(i.quantity*p.price)"
+          ],
+          "rows": [
+            [
+              25880
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "sum(i.quantity*p.price)"
+            ],
+            "rows": [
+              [
+                25140
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "total_revenue"
+            ],
+            "rows": [
+              [
+                25880
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "total_revenue"
+              ],
+              "rows": [
+                [
+                  25140
+                ]
+              ]
+            }
+          },
+          "verified": false,
+          "trace": [
+            {
+              "role": "analyst",
+              "response": "SELECT SUM(items.quantity * products.price) AS total_revenue FROM items JOIN products ON items.product_id = products.id",
+              "sql": "SELECT SUM(items.quantity * products.price) AS total_revenue FROM items JOIN products ON items.product_id = products.id",
+              "rows": 1,
+              "preview": [
+                [
+                  25880
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "Show category and total revenue by category.",
+        "correct": true,
+        "abstained": false,
+        "seconds": 3.329,
+        "calls": 1,
+        "expected": {
+          "columns": [
+            "category",
+            "sum(i.quantity*p.price)"
+          ],
+          "rows": [
+            [
+              "Books",
+              10422
+            ],
+            [
+              "Electronics",
+              6951
+            ],
+            [
+              "Office",
+              8507
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "category",
+              "sum(i.quantity*p.price)"
+            ],
+            "rows": [
+              [
+                "Books",
+                10638
+              ],
+              [
+                "Electronics",
+                7376
+              ],
+              [
+                "Office",
+                7126
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "category",
+              "total_revenue"
+            ],
+            "rows": [
+              [
+                "Books",
+                10422
+              ],
+              [
+                "Electronics",
+                6951
+              ],
+              [
+                "Office",
+                8507
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "category",
+                "total_revenue"
+              ],
+              "rows": [
+                [
+                  "Books",
+                  10638
+                ],
+                [
+                  "Electronics",
+                  7376
+                ],
+                [
+                  "Office",
+                  7126
+                ]
+              ]
+            }
+          },
+          "verified": false,
+          "trace": [
+            {
+              "role": "analyst",
+              "response": "SELECT products.category, SUM(items.quantity * products.price) AS total_revenue FROM products JOIN items ON products.id = items.product_id GROUP BY products.category",
+              "sql": "SELECT products.category, SUM(items.quantity * products.price) AS total_revenue FROM products JOIN items ON products.id = items.product_id GROUP BY products.category",
+              "rows": 3,
+              "preview": [
+                [
+                  "Books",
+                  10422
+                ],
+                [
+                  "Electronics",
+                  6951
+                ],
+                [
+                  "Office",
+                  8507
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "How many different customers placed orders in March 2024?",
+        "correct": true,
+        "abstained": false,
+        "seconds": 3.806,
+        "calls": 1,
+        "expected": {
+          "columns": [
+            "count(DISTINCT customer_id)"
+          ],
+          "rows": [
+            [
+              27
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "count(DISTINCT customer_id)"
+            ],
+            "rows": [
+              [
+                26
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "COUNT(DISTINCT T1.id)"
+            ],
+            "rows": [
+              [
+                27
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "COUNT(DISTINCT T1.id)"
+              ],
+              "rows": [
+                [
+                  26
+                ]
+              ]
+            }
+          },
+          "verified": false,
+          "trace": [
+            {
+              "role": "analyst",
+              "response": "SELECT COUNT(DISTINCT T1.id) FROM customers AS T1 INNER JOIN orders AS T2 ON T1.id = T2.customer_id WHERE strftime('%Y-%m', T2.day) = '2024-03'",
+              "sql": "SELECT COUNT(DISTINCT T1.id) FROM customers AS T1 INNER JOIN orders AS T2 ON T1.id = T2.customer_id WHERE strftime('%Y-%m', T2.day) = '2024-03'",
+              "rows": 1,
+              "preview": [
+                [
+                  27
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "What is total revenue for the North region?",
+        "correct": true,
+        "abstained": false,
+        "seconds": 3.859,
+        "calls": 1,
+        "expected": {
+          "columns": [
+            "sum(i.quantity*p.price)"
+          ],
+          "rows": [
+            [
+              9328
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "sum(i.quantity*p.price)"
+            ],
+            "rows": [
+              [
+                12564
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "total_revenue"
+            ],
+            "rows": [
+              [
+                9328
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "total_revenue"
+              ],
+              "rows": [
+                [
+                  12564
+                ]
+              ]
+            }
+          },
+          "verified": false,
+          "trace": [
+            {
+              "role": "analyst",
+              "response": "SELECT SUM(items.quantity * products.price) AS total_revenue FROM customers INNER JOIN orders ON customers.id = orders.customer_id INNER JOIN items ON orders.id = items.order_id INNER JOIN products ON items.product_id = products.id WHERE customers.region = 'North'",
+              "sql": "SELECT SUM(items.quantity * products.price) AS total_revenue FROM customers INNER JOIN orders ON customers.id = orders.customer_id INNER JOIN items ON orders.id = items.order_id INNER JOIN products ON items.product_id = products.id WHERE customers.region = 'North'",
+              "rows": 1,
+              "preview": [
+                [
+                  9328
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "How many product types have a price above 20?",
+        "correct": false,
+        "abstained": false,
+        "seconds": 2.923,
+        "calls": 1,
+        "expected": {
+          "columns": [
+            "count(*)"
+          ],
+          "rows": [
+            [
+              4
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "count(*)"
+            ],
+            "rows": [
+              [
+                4
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "COUNT(DISTINCT category)"
+            ],
+            "rows": [
+              [
+                3
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "COUNT(DISTINCT category)"
+              ],
+              "rows": [
+                [
+                  3
+                ]
+              ]
+            }
+          },
+          "verified": false,
+          "trace": [
+            {
+              "role": "analyst",
+              "response": "SELECT COUNT(DISTINCT category) FROM products WHERE price > 20",
+              "sql": "SELECT COUNT(DISTINCT category) FROM products WHERE price > 20",
+              "rows": 1,
+              "preview": [
+                [
+                  3
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "Show region and total revenue for orders placed in January 2024.",
+        "correct": true,
+        "abstained": false,
+        "seconds": 4.346,
+        "calls": 1,
+        "expected": {
+          "columns": [
+            "region",
+            "sum(i.quantity*p.price)"
+          ],
+          "rows": [
+            [
+              "North",
+              2382
+            ],
+            [
+              "South",
+              3410
+            ],
+            [
+              "West",
+              1999
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "region",
+              "sum(i.quantity*p.price)"
+            ],
+            "rows": [
+              [
+                "North",
+                3466
+              ],
+              [
+                "South",
+                1765
+              ],
+              [
+                "West",
+                2755
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "region",
+              "total_revenue"
+            ],
+            "rows": [
+              [
+                "North",
+                2382
+              ],
+              [
+                "South",
+                3410
+              ],
+              [
+                "West",
+                1999
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "region",
+                "total_revenue"
+              ],
+              "rows": [
+                [
+                  "North",
+                  3466
+                ],
+                [
+                  "South",
+                  1765
+                ],
+                [
+                  "West",
+                  2755
+                ]
+              ]
+            }
+          },
+          "verified": false,
+          "trace": [
+            {
+              "role": "analyst",
+              "response": "SELECT customers.region, SUM(items.quantity * products.price) AS total_revenue FROM customers JOIN orders ON customers.id = orders.customer_id JOIN items ON orders.id = items.order_id JOIN products ON items.product_id = products.id WHERE strftime('%Y-%m', orders.day) = '2024-01' GROUP BY customers.region",
+              "sql": "SELECT customers.region, SUM(items.quantity * products.price) AS total_revenue FROM customers JOIN orders ON customers.id = orders.customer_id JOIN items ON orders.id = items.order_id JOIN products ON items.product_id = products.id WHERE strftime('%Y-%m', orders.day) = '2024-01' GROUP BY customers.region",
+              "rows": 3,
+              "preview": [
+                [
+                  "North",
+                  2382
+                ],
+                [
+                  "South",
+                  3410
+                ],
+                [
+                  "West",
+                  1999
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "team": {
+    "cases": 12,
+    "correct": 9,
+    "abstentions": 3,
+    "median_seconds": 7.9825,
+    "model_calls": 24,
+    "runs": [
+      {
+        "question": "How many customers are there?",
+        "correct": true,
+        "abstained": false,
+        "seconds": 4.931,
+        "calls": 2,
+        "expected": {
+          "columns": [
+            "count(*)"
+          ],
+          "rows": [
+            [
+              30
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "count(*)"
+            ],
+            "rows": [
+              [
+                30
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "COUNT(*)"
+            ],
+            "rows": [
+              [
+                30
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "COUNT(*)"
+              ],
+              "rows": [
+                [
+                  30
+                ]
+              ]
+            }
+          },
+          "verified": false,
+          "trace": [
+            {
+              "role": "planner",
+              "response": "SELECT COUNT(*) FROM customers"
+            },
+            {
+              "role": "analyst",
+              "response": "SELECT COUNT(*) FROM customers",
+              "sql": "SELECT COUNT(*) FROM customers",
+              "rows": 1,
+              "preview": [
+                [
+                  30
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "How many orders are there?",
+        "correct": true,
+        "abstained": false,
+        "seconds": 5.031,
+        "calls": 2,
+        "expected": {
+          "columns": [
+            "count(*)"
+          ],
+          "rows": [
+            [
+              180
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "count(*)"
+            ],
+            "rows": [
+              [
+                180
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "COUNT(*)"
+            ],
+            "rows": [
+              [
+                180
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "COUNT(*)"
+              ],
+              "rows": [
+                [
+                  180
+                ]
+              ]
+            }
+          },
+          "verified": false,
+          "trace": [
+            {
+              "role": "planner",
+              "response": "SELECT COUNT(*) FROM orders"
+            },
+            {
+              "role": "analyst",
+              "response": "SELECT COUNT(*) FROM orders",
+              "sql": "SELECT COUNT(*) FROM orders",
+              "rows": 1,
+              "preview": [
+                [
+                  180
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "Total number of units ordered?",
+        "correct": true,
+        "abstained": false,
+        "seconds": 5.017,
+        "calls": 2,
+        "expected": {
+          "columns": [
+            "sum(quantity)"
+          ],
+          "rows": [
+            [
+              1301
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "sum(quantity)"
+            ],
+            "rows": [
+              [
+                1269
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "SUM(items.quantity)"
+            ],
+            "rows": [
+              [
+                1301
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "SUM(items.quantity)"
+              ],
+              "rows": [
+                [
+                  1269
+                ]
+              ]
+            }
+          },
+          "verified": false,
+          "trace": [
+            {
+              "role": "planner",
+              "response": "SELECT SUM(items.quantity) FROM items"
+            },
+            {
+              "role": "analyst",
+              "response": "SELECT SUM(items.quantity) FROM items",
+              "sql": "SELECT SUM(items.quantity) FROM items",
+              "rows": 1,
+              "preview": [
+                [
+                  1301
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "How many orders are in February 2024?",
+        "correct": true,
+        "abstained": false,
+        "seconds": 7.222,
+        "calls": 2,
+        "expected": {
+          "columns": [
+            "count(*)"
+          ],
+          "rows": [
+            [
+              69
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "count(*)"
+            ],
+            "rows": [
+              [
+                59
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "COUNT(*)"
+            ],
+            "rows": [
+              [
+                69
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "COUNT(*)"
+              ],
+              "rows": [
+                [
+                  59
+                ]
+              ]
+            }
+          },
+          "verified": false,
+          "trace": [
+            {
+              "role": "planner",
+              "response": "To find the number of orders in February 2024, join the orders table with the customers table on the customer_id, filter by the date, and count the number of orders."
+            },
+            {
+              "role": "analyst",
+              "response": "SELECT COUNT(*) FROM orders AS T1 INNER JOIN customers AS T2 ON T1.customer_id = T2.id WHERE strftime('%Y-%m', T1.day) = '2024-02'",
+              "sql": "SELECT COUNT(*) FROM orders AS T1 INNER JOIN customers AS T2 ON T1.customer_id = T2.id WHERE strftime('%Y-%m', T1.day) = '2024-02'",
+              "rows": 1,
+              "preview": [
+                [
+                  69
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "Show order count by customer region, with region first.",
+        "correct": true,
+        "abstained": false,
+        "seconds": 7.069,
+        "calls": 2,
+        "expected": {
+          "columns": [
+            "region",
+            "count(*)"
+          ],
+          "rows": [
+            [
+              "North",
+              67
+            ],
+            [
+              "South",
+              69
+            ],
+            [
+              "West",
+              44
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "region",
+              "count(*)"
+            ],
+            "rows": [
+              [
+                "North",
+                81
+              ],
+              [
+                "South",
+                41
+              ],
+              [
+                "West",
+                58
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "region",
+              "COUNT(T2.id)"
+            ],
+            "rows": [
+              [
+                "North",
+                67
+              ],
+              [
+                "South",
+                69
+              ],
+              [
+                "West",
+                44
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "region",
+                "COUNT(T2.id)"
+              ],
+              "rows": [
+                [
+                  "North",
+                  81
+                ],
+                [
+                  "South",
+                  41
+                ],
+                [
+                  "West",
+                  58
+                ]
+              ]
+            }
+          },
+          "verified": false,
+          "trace": [
+            {
+              "role": "planner",
+              "response": "To show the order count by customer region, with region first, join customers with orders on customer_id, group by region, and count the number of orders."
+            },
+            {
+              "role": "analyst",
+              "response": "SELECT T1.region, COUNT(T2.id) FROM customers AS T1 JOIN orders AS T2 ON T1.id = T2.customer_id GROUP BY T1.region ORDER BY T1.region",
+              "sql": "SELECT T1.region, COUNT(T2.id) FROM customers AS T1 JOIN orders AS T2 ON T1.id = T2.customer_id GROUP BY T1.region ORDER BY T1.region",
+              "rows": 3,
+              "preview": [
+                [
+                  "North",
+                  67
+                ],
+                [
+                  "South",
+                  69
+                ],
+                [
+                  "West",
+                  44
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "Show product category and total units ordered for that category.",
+        "correct": true,
+        "abstained": false,
+        "seconds": 8.04,
+        "calls": 2,
+        "expected": {
+          "columns": [
+            "category",
+            "sum(i.quantity)"
+          ],
+          "rows": [
+            [
+              "Books",
+              477
+            ],
+            [
+              "Electronics",
+              399
+            ],
+            [
+              "Office",
+              425
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "category",
+              "sum(i.quantity)"
+            ],
+            "rows": [
+              [
+                "Books",
+                477
+              ],
+              [
+                "Electronics",
+                434
+              ],
+              [
+                "Office",
+                358
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "category",
+              "total_units_ordered"
+            ],
+            "rows": [
+              [
+                "Books",
+                477
+              ],
+              [
+                "Electronics",
+                399
+              ],
+              [
+                "Office",
+                425
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "category",
+                "total_units_ordered"
+              ],
+              "rows": [
+                [
+                  "Books",
+                  477
+                ],
+                [
+                  "Electronics",
+                  434
+                ],
+                [
+                  "Office",
+                  358
+                ]
+              ]
+            }
+          },
+          "verified": false,
+          "trace": [
+            {
+              "role": "planner",
+              "response": "To show product category and total units ordered for that category, join the `products` table with the `items` table on the `id` column, filter by the `category` column, and group by the `category` column to aggregate the total units ordered."
+            },
+            {
+              "role": "analyst",
+              "response": "```sql\nSELECT products.category, SUM(items.quantity) AS total_units_ordered\nFROM products\nJOIN items ON products.id = items.product_id\nWHERE products.category IS NOT NULL\nGROUP BY products.category;\n```",
+              "sql": "SELECT products.category, SUM(items.quantity) AS total_units_ordered\nFROM products\nJOIN items ON products.id = items.product_id\nWHERE products.category IS NOT NULL\nGROUP BY products.category;",
+              "rows": 3,
+              "preview": [
+                [
+                  "Books",
+                  477
+                ],
+                [
+                  "Electronics",
+                  399
+                ],
+                [
+                  "Office",
+                  425
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "What is total revenue across all order items?",
+        "correct": true,
+        "abstained": false,
+        "seconds": 8.592,
+        "calls": 2,
+        "expected": {
+          "columns": [
+            "sum(i.quantity*p.price)"
+          ],
+          "rows": [
+            [
+              25880
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "sum(i.quantity*p.price)"
+            ],
+            "rows": [
+              [
+                25140
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "total_revenue"
+            ],
+            "rows": [
+              [
+                25880
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "total_revenue"
+              ],
+              "rows": [
+                [
+                  25140
+                ]
+              ]
+            }
+          },
+          "verified": false,
+          "trace": [
+            {
+              "role": "planner",
+              "response": "To calculate the total revenue across all order items, join the `orders` table with the `items` table on the `order_id` field, join the `items` table with the `products` table on the `product_id` field, and then sum the `quantity` multiplied by the `price` from the `products` table."
+            },
+            {
+              "role": "analyst",
+              "response": "```sql\nSELECT SUM(items.quantity * products.price) AS total_revenue\nFROM orders\nJOIN items ON orders.id = items.order_id\nJOIN products ON items.product_id = products.id;\n```",
+              "sql": "SELECT SUM(items.quantity * products.price) AS total_revenue\nFROM orders\nJOIN items ON orders.id = items.order_id\nJOIN products ON items.product_id = products.id;",
+              "rows": 1,
+              "preview": [
+                [
+                  25880
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "Show category and total revenue by category.",
+        "correct": true,
+        "abstained": false,
+        "seconds": 10.2,
+        "calls": 2,
+        "expected": {
+          "columns": [
+            "category",
+            "sum(i.quantity*p.price)"
+          ],
+          "rows": [
+            [
+              "Books",
+              10422
+            ],
+            [
+              "Electronics",
+              6951
+            ],
+            [
+              "Office",
+              8507
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "category",
+              "sum(i.quantity*p.price)"
+            ],
+            "rows": [
+              [
+                "Books",
+                10638
+              ],
+              [
+                "Electronics",
+                7376
+              ],
+              [
+                "Office",
+                7126
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "category",
+              "total_revenue"
+            ],
+            "rows": [
+              [
+                "Books",
+                10422
+              ],
+              [
+                "Electronics",
+                6951
+              ],
+              [
+                "Office",
+                8507
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "category",
+                "total_revenue"
+              ],
+              "rows": [
+                [
+                  "Books",
+                  10638
+                ],
+                [
+                  "Electronics",
+                  7376
+                ],
+                [
+                  "Office",
+                  7126
+                ]
+              ]
+            }
+          },
+          "verified": false,
+          "trace": [
+            {
+              "role": "planner",
+              "response": "To show the category and total revenue by category, join the `products` table with the `items` table on the `id` column, join the `items` table with the `orders` table on the `order_id` column, join the `orders` table with the `customers` table on the `customer_id` column, and then group the results by the `category` column, use the `SUM` aggregation function to calculate the total revenue for each category."
+            },
+            {
+              "role": "analyst",
+              "response": "```sql\nSELECT p.category, SUM(i.quantity * p.price) AS total_revenue\nFROM products p\nJOIN items i ON p.id = i.product_id\nJOIN orders o ON i.order_id = o.id\nJOIN customers c ON o.customer_id = c.id\nGROUP BY p.category;\n```",
+              "sql": "SELECT p.category, SUM(i.quantity * p.price) AS total_revenue\nFROM products p\nJOIN items i ON p.id = i.product_id\nJOIN orders o ON i.order_id = o.id\nJOIN customers c ON o.customer_id = c.id\nGROUP BY p.category;",
+              "rows": 3,
+              "preview": [
+                [
+                  "Books",
+                  10422
+                ],
+                [
+                  "Electronics",
+                  6951
+                ],
+                [
+                  "Office",
+                  8507
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "How many different customers placed orders in March 2024?",
+        "correct": true,
+        "abstained": false,
+        "seconds": 8.698,
+        "calls": 2,
+        "expected": {
+          "columns": [
+            "count(DISTINCT customer_id)"
+          ],
+          "rows": [
+            [
+              27
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "count(DISTINCT customer_id)"
+            ],
+            "rows": [
+              [
+                26
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "COUNT(DISTINCT T1.id)"
+            ],
+            "rows": [
+              [
+                27
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "COUNT(DISTINCT T1.id)"
+              ],
+              "rows": [
+                [
+                  26
+                ]
+              ]
+            }
+          },
+          "verified": false,
+          "trace": [
+            {
+              "role": "planner",
+              "response": "To find the number of unique customers who placed orders in March 2024, you would join the customers table with the orders table on the customer_id column, filter the results to only include orders from March 2024, and then use the COUNT function to count the number of unique customer IDs."
+            },
+            {
+              "role": "analyst",
+              "response": "SELECT COUNT(DISTINCT T1.id) FROM customers AS T1 JOIN orders AS T2 ON T1.id = T2.customer_id WHERE strftime('%Y-%m', T2.day) = '2024-03'",
+              "sql": "SELECT COUNT(DISTINCT T1.id) FROM customers AS T1 JOIN orders AS T2 ON T1.id = T2.customer_id WHERE strftime('%Y-%m', T2.day) = '2024-03'",
+              "rows": 1,
+              "preview": [
+                [
+                  27
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "What is total revenue for the North region?",
+        "correct": false,
+        "abstained": true,
+        "seconds": 8.437,
+        "calls": 2,
+        "expected": {
+          "columns": [
+            "sum(i.quantity*p.price)"
+          ],
+          "rows": [
+            [
+              9328
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "sum(i.quantity*p.price)"
+            ],
+            "rows": [
+              [
+                12564
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": null,
+          "verified": false,
+          "trace": [
+            {
+              "role": "planner",
+              "response": "To calculate the total revenue for the North region, join the customers table with the orders table on the customer_id, then join the orders table with the items table on the order_id, and finally aggregate the revenue by summing the quantity multiplied by the price for each product in the North region."
+            },
+            {
+              "role": "analyst",
+              "response": "SELECT SUM(items.quantity * products.price) AS total_revenue FROM customers AS c JOIN orders AS o ON c.id = o.customer_id JOIN items AS i ON o.id = i.order_id JOIN products AS p ON i.product_id = p.id WHERE c.region = 'North'",
+              "error": "no such column: items.quantity"
+            }
+          ]
+        }
+      },
+      {
+        "question": "How many product types have a price above 20?",
+        "correct": false,
+        "abstained": true,
+        "seconds": 7.925,
+        "calls": 2,
+        "expected": {
+          "columns": [
+            "count(*)"
+          ],
+          "rows": [
+            [
+              4
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "count(*)"
+            ],
+            "rows": [
+              [
+                4
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": null,
+          "verified": false,
+          "trace": [
+            {
+              "role": "planner",
+              "response": "To find the number of product types with a price above 20, join the products table with the items table on the product_id column, filter the items table to only include rows where the price is greater than 20, and then count the number of unique product types."
+            },
+            {
+              "role": "analyst",
+              "response": "SELECT COUNT(DISTINCT T1.category) FROM products AS T1 INNER JOIN items AS T2 ON T1.id = T2.product_id WHERE T2.price > 20",
+              "error": "no such column: T2.price"
+            }
+          ]
+        }
+      },
+      {
+        "question": "Show region and total revenue for orders placed in January 2024.",
+        "correct": false,
+        "abstained": true,
+        "seconds": 10.125,
+        "calls": 2,
+        "expected": {
+          "columns": [
+            "region",
+            "sum(i.quantity*p.price)"
+          ],
+          "rows": [
+            [
+              "North",
+              2382
+            ],
+            [
+              "South",
+              3410
+            ],
+            [
+              "West",
+              1999
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "region",
+              "sum(i.quantity*p.price)"
+            ],
+            "rows": [
+              [
+                "North",
+                3466
+              ],
+              [
+                "South",
+                1765
+              ],
+              [
+                "West",
+                2755
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": null,
+          "verified": false,
+          "trace": [
+            {
+              "role": "planner",
+              "response": "To show the region and total revenue for orders placed in January 2024, join the customers table with the orders table on the customer_id, join the orders table with the items table on the order_id, join the items table with the products table on the product_id, filter the orders by the year and month, and calculate the total revenue by multiplying the quantity and price."
+            },
+            {
+              "role": "analyst",
+              "response": "SELECT T1.region, SUM(T4.quantity * T4.price) AS total_revenue FROM customers AS T1 JOIN orders AS T2 ON T1.id = T2.customer_id JOIN items AS T3 ON T2.id = T3.order_id JOIN products AS T4 ON T3.product_id = T4.id WHERE T2.day LIKE '2024-01%' GROUP BY T1.region",
+              "error": "no such column: T4.quantity"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "verified": {
+    "cases": 12,
+    "correct": 9,
+    "abstentions": 2,
+    "median_seconds": 10.9915,
+    "model_calls": 39,
+    "runs": [
+      {
+        "question": "How many customers are there?",
+        "correct": true,
+        "abstained": false,
+        "seconds": 7.346,
+        "calls": 3,
+        "expected": {
+          "columns": [
+            "count(*)"
+          ],
+          "rows": [
+            [
+              30
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "count(*)"
+            ],
+            "rows": [
+              [
+                30
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "COUNT(*)"
+            ],
+            "rows": [
+              [
+                30
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "COUNT(*)"
+              ],
+              "rows": [
+                [
+                  30
+                ]
+              ]
+            }
+          },
+          "verified": true,
+          "trace": [
+            {
+              "role": "planner",
+              "response": "SELECT COUNT(*) FROM customers"
+            },
+            {
+              "role": "analyst",
+              "response": "SELECT COUNT(*) FROM customers",
+              "sql": "SELECT COUNT(*) FROM customers",
+              "rows": 1,
+              "preview": [
+                [
+                  30
+                ]
+              ]
+            },
+            {
+              "role": "verifier",
+              "response": "SELECT count(*) FROM customers",
+              "sql": "SELECT count(*) FROM customers",
+              "rows": 1,
+              "preview": [
+                [
+                  30
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "How many orders are there?",
+        "correct": true,
+        "abstained": false,
+        "seconds": 7.471,
+        "calls": 3,
+        "expected": {
+          "columns": [
+            "count(*)"
+          ],
+          "rows": [
+            [
+              180
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "count(*)"
+            ],
+            "rows": [
+              [
+                180
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "COUNT(*)"
+            ],
+            "rows": [
+              [
+                180
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "COUNT(*)"
+              ],
+              "rows": [
+                [
+                  180
+                ]
+              ]
+            }
+          },
+          "verified": true,
+          "trace": [
+            {
+              "role": "planner",
+              "response": "SELECT COUNT(*) FROM orders"
+            },
+            {
+              "role": "analyst",
+              "response": "SELECT COUNT(*) FROM orders",
+              "sql": "SELECT COUNT(*) FROM orders",
+              "rows": 1,
+              "preview": [
+                [
+                  180
+                ]
+              ]
+            },
+            {
+              "role": "verifier",
+              "response": "SELECT count(*) FROM orders",
+              "sql": "SELECT count(*) FROM orders",
+              "rows": 1,
+              "preview": [
+                [
+                  180
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "Total number of units ordered?",
+        "correct": true,
+        "abstained": false,
+        "seconds": 7.711,
+        "calls": 3,
+        "expected": {
+          "columns": [
+            "sum(quantity)"
+          ],
+          "rows": [
+            [
+              1301
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "sum(quantity)"
+            ],
+            "rows": [
+              [
+                1269
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "SUM(items.quantity)"
+            ],
+            "rows": [
+              [
+                1301
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "SUM(items.quantity)"
+              ],
+              "rows": [
+                [
+                  1269
+                ]
+              ]
+            }
+          },
+          "verified": true,
+          "trace": [
+            {
+              "role": "planner",
+              "response": "SELECT SUM(items.quantity) FROM items"
+            },
+            {
+              "role": "analyst",
+              "response": "SELECT SUM(items.quantity) FROM items",
+              "sql": "SELECT SUM(items.quantity) FROM items",
+              "rows": 1,
+              "preview": [
+                [
+                  1301
+                ]
+              ]
+            },
+            {
+              "role": "verifier",
+              "response": "SELECT SUM(quantity) FROM items",
+              "sql": "SELECT SUM(quantity) FROM items",
+              "rows": 1,
+              "preview": [
+                [
+                  1301
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "How many orders are in February 2024?",
+        "correct": true,
+        "abstained": false,
+        "seconds": 10.522,
+        "calls": 3,
+        "expected": {
+          "columns": [
+            "count(*)"
+          ],
+          "rows": [
+            [
+              69
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "count(*)"
+            ],
+            "rows": [
+              [
+                59
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "COUNT(*)"
+            ],
+            "rows": [
+              [
+                69
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "COUNT(*)"
+              ],
+              "rows": [
+                [
+                  59
+                ]
+              ]
+            }
+          },
+          "verified": true,
+          "trace": [
+            {
+              "role": "planner",
+              "response": "To find the number of orders in February 2024, join the orders table with the customers table on the customer_id, filter by the date, and count the number of orders."
+            },
+            {
+              "role": "analyst",
+              "response": "SELECT COUNT(*) FROM orders AS T1 INNER JOIN customers AS T2 ON T1.customer_id = T2.id WHERE strftime('%Y-%m', T1.day) = '2024-02'",
+              "sql": "SELECT COUNT(*) FROM orders AS T1 INNER JOIN customers AS T2 ON T1.customer_id = T2.id WHERE strftime('%Y-%m', T1.day) = '2024-02'",
+              "rows": 1,
+              "preview": [
+                [
+                  69
+                ]
+              ]
+            },
+            {
+              "role": "verifier",
+              "response": "SELECT COUNT(*) FROM orders WHERE strftime('%Y-%m', day) = '2024-02'",
+              "sql": "SELECT COUNT(*) FROM orders WHERE strftime('%Y-%m', day) = '2024-02'",
+              "rows": 1,
+              "preview": [
+                [
+                  69
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "Show order count by customer region, with region first.",
+        "correct": true,
+        "abstained": false,
+        "seconds": 10.445,
+        "calls": 3,
+        "expected": {
+          "columns": [
+            "region",
+            "count(*)"
+          ],
+          "rows": [
+            [
+              "North",
+              67
+            ],
+            [
+              "South",
+              69
+            ],
+            [
+              "West",
+              44
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "region",
+              "count(*)"
+            ],
+            "rows": [
+              [
+                "North",
+                81
+              ],
+              [
+                "South",
+                41
+              ],
+              [
+                "West",
+                58
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "region",
+              "COUNT(T2.id)"
+            ],
+            "rows": [
+              [
+                "North",
+                67
+              ],
+              [
+                "South",
+                69
+              ],
+              [
+                "West",
+                44
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "region",
+                "COUNT(T2.id)"
+              ],
+              "rows": [
+                [
+                  "North",
+                  81
+                ],
+                [
+                  "South",
+                  41
+                ],
+                [
+                  "West",
+                  58
+                ]
+              ]
+            }
+          },
+          "verified": true,
+          "trace": [
+            {
+              "role": "planner",
+              "response": "To show the order count by customer region, with region first, join customers with orders on customer_id, group by region, and count the number of orders."
+            },
+            {
+              "role": "analyst",
+              "response": "SELECT T1.region, COUNT(T2.id) FROM customers AS T1 JOIN orders AS T2 ON T1.id = T2.customer_id GROUP BY T1.region ORDER BY T1.region",
+              "sql": "SELECT T1.region, COUNT(T2.id) FROM customers AS T1 JOIN orders AS T2 ON T1.id = T2.customer_id GROUP BY T1.region ORDER BY T1.region",
+              "rows": 3,
+              "preview": [
+                [
+                  "North",
+                  67
+                ],
+                [
+                  "South",
+                  69
+                ],
+                [
+                  "West",
+                  44
+                ]
+              ]
+            },
+            {
+              "role": "verifier",
+              "response": "SELECT customers.region, COUNT(*) FROM customers JOIN orders ON customers.id = orders.customer_id GROUP BY customers.region ORDER BY customers.region ASC",
+              "sql": "SELECT customers.region, COUNT(*) FROM customers JOIN orders ON customers.id = orders.customer_id GROUP BY customers.region ORDER BY customers.region ASC",
+              "rows": 3,
+              "preview": [
+                [
+                  "North",
+                  67
+                ],
+                [
+                  "South",
+                  69
+                ],
+                [
+                  "West",
+                  44
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "Show product category and total units ordered for that category.",
+        "correct": true,
+        "abstained": false,
+        "seconds": 10.724,
+        "calls": 3,
+        "expected": {
+          "columns": [
+            "category",
+            "sum(i.quantity)"
+          ],
+          "rows": [
+            [
+              "Books",
+              477
+            ],
+            [
+              "Electronics",
+              399
+            ],
+            [
+              "Office",
+              425
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "category",
+              "sum(i.quantity)"
+            ],
+            "rows": [
+              [
+                "Books",
+                477
+              ],
+              [
+                "Electronics",
+                434
+              ],
+              [
+                "Office",
+                358
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "category",
+              "total_units_ordered"
+            ],
+            "rows": [
+              [
+                "Books",
+                477
+              ],
+              [
+                "Electronics",
+                399
+              ],
+              [
+                "Office",
+                425
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "category",
+                "total_units_ordered"
+              ],
+              "rows": [
+                [
+                  "Books",
+                  477
+                ],
+                [
+                  "Electronics",
+                  434
+                ],
+                [
+                  "Office",
+                  358
+                ]
+              ]
+            }
+          },
+          "verified": true,
+          "trace": [
+            {
+              "role": "planner",
+              "response": "To show product category and total units ordered for that category, join the `products` table with the `items` table on the `id` column, filter by the `category` column, and group by the `category` column to aggregate the total units ordered."
+            },
+            {
+              "role": "analyst",
+              "response": "```sql\nSELECT products.category, SUM(items.quantity) AS total_units_ordered\nFROM products\nJOIN items ON products.id = items.product_id\nWHERE products.category IS NOT NULL\nGROUP BY products.category;\n```",
+              "sql": "SELECT products.category, SUM(items.quantity) AS total_units_ordered\nFROM products\nJOIN items ON products.id = items.product_id\nWHERE products.category IS NOT NULL\nGROUP BY products.category;",
+              "rows": 3,
+              "preview": [
+                [
+                  "Books",
+                  477
+                ],
+                [
+                  "Electronics",
+                  399
+                ],
+                [
+                  "Office",
+                  425
+                ]
+              ]
+            },
+            {
+              "role": "verifier",
+              "response": "SELECT products.category, SUM(items.quantity) FROM products JOIN items ON products.id = items.product_id GROUP BY products.category",
+              "sql": "SELECT products.category, SUM(items.quantity) FROM products JOIN items ON products.id = items.product_id GROUP BY products.category",
+              "rows": 3,
+              "preview": [
+                [
+                  "Books",
+                  477
+                ],
+                [
+                  "Electronics",
+                  399
+                ],
+                [
+                  "Office",
+                  425
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "What is total revenue across all order items?",
+        "correct": true,
+        "abstained": false,
+        "seconds": 11.259,
+        "calls": 3,
+        "expected": {
+          "columns": [
+            "sum(i.quantity*p.price)"
+          ],
+          "rows": [
+            [
+              25880
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "sum(i.quantity*p.price)"
+            ],
+            "rows": [
+              [
+                25140
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "total_revenue"
+            ],
+            "rows": [
+              [
+                25880
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "total_revenue"
+              ],
+              "rows": [
+                [
+                  25140
+                ]
+              ]
+            }
+          },
+          "verified": true,
+          "trace": [
+            {
+              "role": "planner",
+              "response": "To calculate the total revenue across all order items, join the `orders` table with the `items` table on the `order_id` field, join the `items` table with the `products` table on the `product_id` field, and then sum the `quantity` multiplied by the `price` from the `products` table."
+            },
+            {
+              "role": "analyst",
+              "response": "```sql\nSELECT SUM(items.quantity * products.price) AS total_revenue\nFROM orders\nJOIN items ON orders.id = items.order_id\nJOIN products ON items.product_id = products.id;\n```",
+              "sql": "SELECT SUM(items.quantity * products.price) AS total_revenue\nFROM orders\nJOIN items ON orders.id = items.order_id\nJOIN products ON items.product_id = products.id;",
+              "rows": 1,
+              "preview": [
+                [
+                  25880
+                ]
+              ]
+            },
+            {
+              "role": "verifier",
+              "response": "SELECT SUM(items.quantity * products.price) AS total_revenue FROM items JOIN products ON items.product_id = products.id",
+              "sql": "SELECT SUM(items.quantity * products.price) AS total_revenue FROM items JOIN products ON items.product_id = products.id",
+              "rows": 1,
+              "preview": [
+                [
+                  25880
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "Show category and total revenue by category.",
+        "correct": true,
+        "abstained": false,
+        "seconds": 13.133,
+        "calls": 3,
+        "expected": {
+          "columns": [
+            "category",
+            "sum(i.quantity*p.price)"
+          ],
+          "rows": [
+            [
+              "Books",
+              10422
+            ],
+            [
+              "Electronics",
+              6951
+            ],
+            [
+              "Office",
+              8507
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "category",
+              "sum(i.quantity*p.price)"
+            ],
+            "rows": [
+              [
+                "Books",
+                10638
+              ],
+              [
+                "Electronics",
+                7376
+              ],
+              [
+                "Office",
+                7126
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "category",
+              "total_revenue"
+            ],
+            "rows": [
+              [
+                "Books",
+                10422
+              ],
+              [
+                "Electronics",
+                6951
+              ],
+              [
+                "Office",
+                8507
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "category",
+                "total_revenue"
+              ],
+              "rows": [
+                [
+                  "Books",
+                  10638
+                ],
+                [
+                  "Electronics",
+                  7376
+                ],
+                [
+                  "Office",
+                  7126
+                ]
+              ]
+            }
+          },
+          "verified": true,
+          "trace": [
+            {
+              "role": "planner",
+              "response": "To show the category and total revenue by category, join the `products` table with the `items` table on the `id` column, join the `items` table with the `orders` table on the `order_id` column, join the `orders` table with the `customers` table on the `customer_id` column, and then group the results by the `category` column, use the `SUM` aggregation function to calculate the total revenue for each category."
+            },
+            {
+              "role": "analyst",
+              "response": "```sql\nSELECT p.category, SUM(i.quantity * p.price) AS total_revenue\nFROM products p\nJOIN items i ON p.id = i.product_id\nJOIN orders o ON i.order_id = o.id\nJOIN customers c ON o.customer_id = c.id\nGROUP BY p.category;\n```",
+              "sql": "SELECT p.category, SUM(i.quantity * p.price) AS total_revenue\nFROM products p\nJOIN items i ON p.id = i.product_id\nJOIN orders o ON i.order_id = o.id\nJOIN customers c ON o.customer_id = c.id\nGROUP BY p.category;",
+              "rows": 3,
+              "preview": [
+                [
+                  "Books",
+                  10422
+                ],
+                [
+                  "Electronics",
+                  6951
+                ],
+                [
+                  "Office",
+                  8507
+                ]
+              ]
+            },
+            {
+              "role": "verifier",
+              "response": "SELECT products.category, SUM(items.quantity * products.price) AS total_revenue FROM products JOIN items ON products.id = items.product_id GROUP BY products.category",
+              "sql": "SELECT products.category, SUM(items.quantity * products.price) AS total_revenue FROM products JOIN items ON products.id = items.product_id GROUP BY products.category",
+              "rows": 3,
+              "preview": [
+                [
+                  "Books",
+                  10422
+                ],
+                [
+                  "Electronics",
+                  6951
+                ],
+                [
+                  "Office",
+                  8507
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "How many different customers placed orders in March 2024?",
+        "correct": true,
+        "abstained": false,
+        "seconds": 12.335,
+        "calls": 3,
+        "expected": {
+          "columns": [
+            "count(DISTINCT customer_id)"
+          ],
+          "rows": [
+            [
+              27
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "count(DISTINCT customer_id)"
+            ],
+            "rows": [
+              [
+                26
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "COUNT(DISTINCT T1.id)"
+            ],
+            "rows": [
+              [
+                27
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "COUNT(DISTINCT T1.id)"
+              ],
+              "rows": [
+                [
+                  26
+                ]
+              ]
+            }
+          },
+          "verified": true,
+          "trace": [
+            {
+              "role": "planner",
+              "response": "To find the number of unique customers who placed orders in March 2024, you would join the customers table with the orders table on the customer_id column, filter the results to only include orders from March 2024, and then use the COUNT function to count the number of unique customer IDs."
+            },
+            {
+              "role": "analyst",
+              "response": "SELECT COUNT(DISTINCT T1.id) FROM customers AS T1 JOIN orders AS T2 ON T1.id = T2.customer_id WHERE strftime('%Y-%m', T2.day) = '2024-03'",
+              "sql": "SELECT COUNT(DISTINCT T1.id) FROM customers AS T1 JOIN orders AS T2 ON T1.id = T2.customer_id WHERE strftime('%Y-%m', T2.day) = '2024-03'",
+              "rows": 1,
+              "preview": [
+                [
+                  27
+                ]
+              ]
+            },
+            {
+              "role": "verifier",
+              "response": "SELECT COUNT(DISTINCT T1.id) FROM customers AS T1 INNER JOIN orders AS T2 ON T1.id = T2.customer_id WHERE strftime('%Y-%m', T2.day) = '2024-03'",
+              "sql": "SELECT COUNT(DISTINCT T1.id) FROM customers AS T1 INNER JOIN orders AS T2 ON T1.id = T2.customer_id WHERE strftime('%Y-%m', T2.day) = '2024-03'",
+              "rows": 1,
+              "preview": [
+                [
+                  27
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "What is total revenue for the North region?",
+        "correct": false,
+        "abstained": true,
+        "seconds": 17.9,
+        "calls": 4,
+        "expected": {
+          "columns": [
+            "sum(i.quantity*p.price)"
+          ],
+          "rows": [
+            [
+              9328
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "sum(i.quantity*p.price)"
+            ],
+            "rows": [
+              [
+                12564
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": null,
+          "verified": false,
+          "trace": [
+            {
+              "role": "planner",
+              "response": "To calculate the total revenue for the North region, join the customers table with the orders table on the customer_id, then join the orders table with the items table on the order_id, and finally aggregate the revenue by summing the quantity multiplied by the price for each product in the North region."
+            },
+            {
+              "role": "analyst",
+              "response": "SELECT SUM(items.quantity * products.price) AS total_revenue FROM customers AS c JOIN orders AS o ON c.id = o.customer_id JOIN items AS i ON o.id = i.order_id JOIN products AS p ON i.product_id = p.id WHERE c.region = 'North'",
+              "error": "no such column: items.quantity"
+            },
+            {
+              "role": "verifier",
+              "response": "SELECT SUM(items.quantity * products.price) FROM customers INNER JOIN orders ON customers.id = orders.customer_id INNER JOIN items ON orders.id = items.order_id INNER JOIN products ON items.product_id = products.id WHERE customers.region = 'North'",
+              "sql": "SELECT SUM(items.quantity * products.price) FROM customers INNER JOIN orders ON customers.id = orders.customer_id INNER JOIN items ON orders.id = items.order_id INNER JOIN products ON items.product_id = products.id WHERE customers.region = 'North'",
+              "rows": 1,
+              "preview": [
+                [
+                  9328
+                ]
+              ]
+            },
+            {
+              "role": "repair",
+              "response": "SELECT SUM(items.quantity * products.price) AS total_revenue FROM customers AS c JOIN orders AS o ON c.id = o.customer_id JOIN items AS i ON o.id = i.order_id JOIN products AS p ON i.product_id = p.id WHERE c.region = 'North'",
+              "error": "no such column: items.quantity"
+            }
+          ]
+        }
+      },
+      {
+        "question": "How many product types have a price above 20?",
+        "correct": false,
+        "abstained": false,
+        "seconds": 14.301,
+        "calls": 4,
+        "expected": {
+          "columns": [
+            "count(*)"
+          ],
+          "rows": [
+            [
+              4
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "count(*)"
+            ],
+            "rows": [
+              [
+                4
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": {
+            "columns": [
+              "COUNT(DISTINCT category)"
+            ],
+            "rows": [
+              [
+                3
+              ]
+            ],
+            "witness": {
+              "columns": [
+                "COUNT(DISTINCT category)"
+              ],
+              "rows": [
+                [
+                  3
+                ]
+              ]
+            }
+          },
+          "verified": true,
+          "trace": [
+            {
+              "role": "planner",
+              "response": "To find the number of product types with a price above 20, join the products table with the items table on the product_id column, filter the items table to only include rows where the price is greater than 20, and then count the number of unique product types."
+            },
+            {
+              "role": "analyst",
+              "response": "SELECT COUNT(DISTINCT T1.category) FROM products AS T1 INNER JOIN items AS T2 ON T1.id = T2.product_id WHERE T2.price > 20",
+              "error": "no such column: T2.price"
+            },
+            {
+              "role": "verifier",
+              "response": "SELECT COUNT(DISTINCT category) FROM products WHERE price > 20",
+              "sql": "SELECT COUNT(DISTINCT category) FROM products WHERE price > 20",
+              "rows": 1,
+              "preview": [
+                [
+                  3
+                ]
+              ]
+            },
+            {
+              "role": "repair",
+              "response": "SELECT COUNT(DISTINCT category) FROM products WHERE price > 20",
+              "sql": "SELECT COUNT(DISTINCT category) FROM products WHERE price > 20",
+              "rows": 1,
+              "preview": [
+                [
+                  3
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "question": "Show region and total revenue for orders placed in January 2024.",
+        "correct": false,
+        "abstained": true,
+        "seconds": 22.366,
+        "calls": 4,
+        "expected": {
+          "columns": [
+            "region",
+            "sum(i.quantity*p.price)"
+          ],
+          "rows": [
+            [
+              "North",
+              2382
+            ],
+            [
+              "South",
+              3410
+            ],
+            [
+              "West",
+              1999
+            ]
+          ],
+          "witness": {
+            "columns": [
+              "region",
+              "sum(i.quantity*p.price)"
+            ],
+            "rows": [
+              [
+                "North",
+                3466
+              ],
+              [
+                "South",
+                1765
+              ],
+              [
+                "West",
+                2755
+              ]
+            ]
+          }
+        },
+        "actual": {
+          "result": null,
+          "verified": false,
+          "trace": [
+            {
+              "role": "planner",
+              "response": "To show the region and total revenue for orders placed in January 2024, join the customers table with the orders table on the customer_id, join the orders table with the items table on the order_id, join the items table with the products table on the product_id, filter the orders by the year and month, and calculate the total revenue by multiplying the quantity and price."
+            },
+            {
+              "role": "analyst",
+              "response": "SELECT T1.region, SUM(T4.quantity * T4.price) AS total_revenue FROM customers AS T1 JOIN orders AS T2 ON T1.id = T2.customer_id JOIN items AS T3 ON T2.id = T3.order_id JOIN products AS T4 ON T3.product_id = T4.id WHERE T2.day LIKE '2024-01%' GROUP BY T1.region",
+              "error": "no such column: T4.quantity"
+            },
+            {
+              "role": "verifier",
+              "response": "SELECT customers.region, SUM(items.quantity * products.price) AS total_revenue\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nJOIN items ON orders.id = items.order_id\nJOIN products ON items.product_id = products.id\nWHERE strftime('%Y-%m', orders.day) = '2024-01'\nGROUP BY customers.region",
+              "sql": "SELECT customers.region, SUM(items.quantity * products.price) AS total_revenue\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nJOIN items ON orders.id = items.order_id\nJOIN products ON items.product_id = products.id\nWHERE strftime('%Y-%m', orders.day) = '2024-01'\nGROUP BY customers.region",
+              "rows": 3,
+              "preview": [
+                [
+                  "North",
+                  2382
+                ],
+                [
+                  "South",
+                  3410
+                ],
+                [
+                  "West",
+                  1999
+                ]
+              ]
+            },
+            {
+              "role": "repair",
+              "response": "SELECT T1.region, SUM(T4.quantity * T4.price) AS total_revenue\nFROM customers AS T1\nJOIN orders AS T2 ON T1.id = T2.customer_id\nJOIN items AS T3 ON T2.id = T3.order_id\nJOIN products AS T4 ON T3.product_id = T4.id\nWHERE strftime('%Y-%m', T2.day) = '2024-01'\nGROUP BY T1.region",
+              "error": "no such column: T4.quantity"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

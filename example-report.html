@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>SQL Analyst Report</title>
+<style>
+body{font:16px/1.6 system-ui,sans-serif;margin:0;color:#203047;background:#f4f7fb}
+main{max-width:750px;margin:5vh auto;padding:32px;background:white;border:1px solid #dce3eb;border-radius:12px}
+h1{font-size:28px;line-height:1.2}h2{font-size:19px}.status{font-weight:600;color:#176c6d}
+table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid #dce3eb;text-align:left}
+details{padding:10px 0;border-bottom:1px solid #dce3eb}summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f9;padding:12px}
+.bar{display:grid;grid-template-columns:8em 1fr 5em;gap:12px;margin:8px 0;align-items:center}
+progress{width:100%;accent-color:#168577}@media(max-width:600px){main{margin:0;padding:18px}}
+</style>
+<main><h1>Show order count by customer region, with region first.</h1><p class="status">verified agreement</p>
+<table><thead><tr><th>region</th><th>COUNT(T2.id)</th></tr></thead><tbody><tr><td>North</td><td>67</td></tr><tr><td>South</td><td>69</td></tr><tr><td>West</td><td>44</td></tr></tbody></table><section class="chart"><h2>Result chart</h2><div class="bar"><span>North</span><progress max="69" value="67"></progress><strong>67</strong></div><div class="bar"><span>South</span><progress max="69" value="69"></progress><strong>69</strong></div><div class="bar"><span>West</span><progress max="69" value="44"></progress><strong>44</strong></div></section><h2>Agent execution trace</h2><details><summary>planner</summary><pre>{
+  &quot;role&quot;: &quot;planner&quot;,
+  &quot;response&quot;: &quot;To show the order count by customer region, with region first, join customers with orders on customer_id, group by region, and count the number of orders.&quot;
+}</pre></details><details><summary>analyst</summary><pre>{
+  &quot;role&quot;: &quot;analyst&quot;,
+  &quot;response&quot;: &quot;SELECT T1.region, COUNT(T2.id) FROM customers AS T1 JOIN orders AS T2 ON T1.id = T2.customer_id GROUP BY T1.region ORDER BY T1.region&quot;,
+  &quot;sql&quot;: &quot;SELECT T1.region, COUNT(T2.id) FROM customers AS T1 JOIN orders AS T2 ON T1.id = T2.customer_id GROUP BY T1.region ORDER BY T1.region&quot;,
+  &quot;rows&quot;: 3,
+  &quot;preview&quot;: [
+    [
+      &quot;North&quot;,
+      67
+    ],
+    [
+      &quot;South&quot;,
+      69
+    ],
+    [
+      &quot;West&quot;,
+      44
+    ]
+  ]
+}</pre></details><details><summary>verifier</summary><pre>{
+  &quot;role&quot;: &quot;verifier&quot;,
+  &quot;response&quot;: &quot;SELECT customers.region, COUNT(*) FROM customers JOIN orders ON customers.id = orders.customer_id GROUP BY customers.region ORDER BY customers.region ASC&quot;,
+  &quot;sql&quot;: &quot;SELECT customers.region, COUNT(*) FROM customers JOIN orders ON customers.id = orders.customer_id GROUP BY customers.region ORDER BY customers.region ASC&quot;,
+  &quot;rows&quot;: 3,
+  &quot;preview&quot;: [
+    [
+      &quot;North&quot;,
+      67
+    ],
+    [
+      &quot;South&quot;,
+      69
+    ],
+    [
+      &quot;West&quot;,
+      44
+    ]
+  ]
+}</pre></details></main></html>
